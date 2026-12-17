@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiaSentinel - AI agent for diabetes care</title>
+<meta name="description" content="AI agent for diabetes: risk, CGM reports, hypo and ketone safety, foot risk and NICE pathways. Research prototype for ABH 2027.">
+<link rel="stylesheet" href="css/style.css">
+<style>:root{--brand:#154360;--brand-2:#117A65;}</style>
+</head>
+<body data-view="clinician">
+<header class="top">
+  <div>
+    <h1>🩸 DiaSentinel</h1>
+    <p>AI agent for diabetes: risk, CGM reports, hypo and ketone safety, foot risk and NICE pathways</p>
+  </div>
+  <div class="viewswitch" role="group" aria-label="Choose a view">
+    <button type="button" data-view="clinician">👩‍⚕️ Clinician view</button>
+    <button type="button" data-view="patient">🙂 Patient view</button>
+  </div>
+  <nav class="top-actions" aria-label="Main actions">
+    <button class="btn3d gold" id="btnTour" type="button">▶ Guided tour</button>
+    <a class="btn3d light" href="guide.html">User guide</a>
+    <button class="btn3d light" id="btnFeedback" type="button">Give feedback</button>
+    <button class="btn3d light" id="btnReport" type="button">Export report</button>
+  </nav>
+</header>
+<div class="banner" role="note"><b>Research prototype.</b> DiaSentinel is a research prototype for evaluation only. It is not a medical device, does not diagnose, never changes doses, and must not be used for real care decisions. If someone with diabetes is very drowsy, unconscious or cannot swallow, call 999. Anonymous visit counts are collected to see how the app is used (no cookies, no personal data).</div>
+<script src="js/config.js"></script>
+<!-- This app's own guided-tour video (open by default). The video file is stored in this app (media/) and
+     played from the app's own website, so it still plays on NHS and other networks that block YouTube. -->
+<details class="tour-video" open style="max-width:820px;margin:12px auto;padding:10px 14px;border:1px solid #cfd8e3;border-radius:10px;background:#fff">
+  <summary style="cursor:pointer;font-weight:600">New here? Watch the DiaSentinel guided tour (about 90 seconds)</summary>
+  <video controls preload="metadata" playsinline poster="media/diasentinel-tour-poster.jpg"
+         style="display:block;width:100%;margin-top:10px;border-radius:8px;background:#1b2e4b" aria-label="DiaSentinel guided tour video">
+    <source src="media/diasentinel-tour.mp4" type="video/mp4">
+    Your browser cannot play this video. <a href="media/diasentinel-tour.mp4">Download it</a> instead.
+  </video>
+  <p class="tour-yt" style="text-align:center;margin:8px 0 0"></p>
+</details>
+<!-- Shared video for all the AI agent apps: AI in healthcare - why AI agents, their benefits and safety, shown with Trust-Sentinel.
+     Stored in media/ like the tour, so it works where YouTube is blocked. preload="none": it downloads only when played. -->
+<details class="why-video" style="max-width:820px;margin:12px auto;padding:10px 14px;border:1px solid #cfd8e3;border-radius:10px;background:#fff">
+  <summary style="cursor:pointer;font-weight:600">Watch: AI in healthcare - why AI agents? Benefits and safety, with Trust-Sentinel</summary>
+  <video controls preload="none" playsinline poster="media/ai-healthcare-overview-poster.jpg"
+         style="display:block;width:100%;margin-top:10px;border-radius:8px;background:#1b2e4b" aria-label="AI in healthcare: why AI agents? Benefits and safety, with Trust-Sentinel">
+    <source src="media/ai-healthcare-overview.mp4" type="video/mp4">
+    Your browser cannot play this video. <a href="media/ai-healthcare-overview.mp4">Download it</a> instead.
+  </video>
+  <p style="text-align:center;margin:8px 0 0">Prefer YouTube? <a href="https://youtu.be/k60rONKJUDI" target="_blank" rel="noopener">Watch it on YouTube</a>.</p>
+</details>
+<!-- Related apps and videos in the same family (links only: nothing loads until clicked). -->
+<details class="family" style="max-width:820px;margin:12px auto;padding:10px 14px;border:1px solid #cfd8e3;border-radius:10px;background:#fff">
+  <summary style="cursor:pointer;font-weight:600">More AI agent apps and videos from the same family</summary>
+  <ul style="margin:10px 0 0"><li><b>Trust-Sentinel</b>: <a href="https://trust-sentinel.onrender.com" target="_blank" rel="noopener">open the app</a> · <a href="https://youtu.be/iGvzWoSSjt8" target="_blank" rel="noopener">tour video</a></li><li><b>IBD-Sentinel</b>: <a href="https://ibd-sentinel.onrender.com" target="_blank" rel="noopener">open the app</a> · <a href="https://youtu.be/yrKhLTV37JM" target="_blank" rel="noopener">tour video</a></li><li><b>MindBridge</b>: <a href="https://mindbridge-4gki.onrender.com" target="_blank" rel="noopener">open the app</a> · <a href="https://youtu.be/3VKdqp5x8Rs" target="_blank" rel="noopener">tour video</a></li><li><b>RadSentinel</b>: <a href="https://radsentinel.onrender.com" target="_blank" rel="noopener">open the app</a></li><li><b>HerbLink</b>: <a href="https://herblink-0y46.onrender.com" target="_blank" rel="noopener">open the app</a></li><li><b>ImmunoAgent</b>: <a href="https://immunoagent.onrender.com" target="_blank" rel="noopener">open the app</a></li>
+  <li><b>Books:</b> <a href="https://www.routledge.com/A-Clinical-Guide-to-AI-in-Healthcare-Applications-Across-Medical-Specialties/Ramachandran/p/book/9781041429869" target="_blank" rel="noopener">A Clinical Guide to AI in Healthcare</a> and <a href="https://www.routledge.com/A-Strategic-Guide-to-AI-in-Healthcare-From-Awareness-to-Implementation/Ramachandran/p/book/9781041373964" target="_blank" rel="noopener">A Strategic Guide to AI in Healthcare</a> (Routledge)</li>
+  <li><b>ABH 2027</b>, International Conference on AI and Blockchain in Healthcare, Rome, 22-23 July 2027: <a href="https://abh.scitevents.org/Home.aspx" target="_blank" rel="noopener">abh.scitevents.org</a></li></ul>
+</details>
+<script>
+  // Optional YouTube copy of this app's tour: paste its link into js/config.js (tourYouTube) once uploaded.
+  (function () { var c = window.APP_CONFIG || {}, p = document.querySelector(".tour-yt");
+    if (p && c.tourYouTube) p.innerHTML = 'Prefer YouTube? <a href="' + c.tourYouTube + '" target="_blank" rel="noopener">Watch it on YouTube</a>.'; })();
+</script>
+<main class="layout">
+  <section aria-label="Tools">
+    <div class="tiles" id="tiles"></div>
+    <div id="panel" aria-live="polite"></div>
+  </section>
+  <aside class="trace card" aria-label="Agent trace">
+    <h2>Agent trace</h2>
+    <p class="hint">Every step the agent takes: Perceive, Plan, Act, Check and Explain.</p>
+    <div class="row"><button class="btn3d small light" id="btnClear" type="button">Clear</button></div>
+    <ul class="trace-list" id="trace"></ul>
+  </aside>
+</main>
+<div class="tour hidden" id="tour" role="dialog" aria-label="Guided tour"></div>
+<footer class="foot">DiaSentinel v<span class="app-version">1.0.0</span> · ABH 2027 research prototype · Forti5 Technologies Ltd and CAIDS, UNISA · Open-source (MIT licence) · <a href="https://github.com/Muthuuk/DiaSentinel">Source code</a> · <span class="doi-link">DOI: added after the first Zenodo release</span> · <a href="https://colab.research.google.com/github/Muthuuk/DiaSentinel/blob/main/notebooks/DiaSentinel_Colab.ipynb" target="_blank" rel="noopener">Colab</a> · <a href="guide.html">User guide</a> · <a href="feedback.html">Feedback</a></footer>
+<script>
+  // Fill in the DOI and version from js/config.js, so a new release only needs config.js and CITATION.cff changed.
+  (function () { var c = window.APP_CONFIG || {};
+    document.querySelectorAll(".app-version").forEach(function (s) { if (c.version) s.textContent = c.version; });
+    if (c.doi) document.querySelectorAll(".doi-link").forEach(function (s) { s.innerHTML = '<a href="https://doi.org/' + c.doi + '">DOI ' + c.doi + '</a>'; }); })();
+</script>
+<script src="js/charts.js"></script>
+<script src="js/core.js"></script>
+<script src="js/weights.js"></script>
+<script src="js/governance.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/app.js"></script>
+<!-- Anonymous usage counting with GoatCounter (goatcounter.com): page visits and button clicks for this app,
+     with no cookies and no personal data. Visits are counted as "diasentinel/home" and clicks as "diasentinel/click/<button label>". -->
+<script>
+  window.goatcounter = { path: function (p) { return "diasentinel" + (p === "/" || p === "/index.html" ? "/home" : p); } };
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button, a");
+    if (!b || !window.goatcounter || !window.goatcounter.count) return;
+    var t = (b.innerText || b.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().slice(0, 60);
+    if (t) window.goatcounter.count({ path: "diasentinel/click/" + t, title: t, event: true });
+  });
+</script>
+<script data-goatcounter="https://muthu-ai-apps.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

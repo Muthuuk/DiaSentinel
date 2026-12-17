@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiaSentinel - User guide</title><link rel="stylesheet" href="css/style.css">
+<style>:root{--brand:#154360;--brand-2:#117A65;}</style></head>
+<body>
+<header class="top"><div><h1>DiaSentinel - User guide</h1><p>AI agent for diabetes: risk, CGM reports, hypo and ketone safety, foot risk and NICE pathways</p></div>
+<nav class="top-actions"><a class="btn3d gold" href="index.html">Open the app</a><a class="btn3d light" href="feedback.html">Give feedback</a></nav></header>
+<div class="page">
+<div class="banner"><b>Please read:</b> DiaSentinel is a research prototype for evaluation only. It is not a medical device, does not diagnose, never changes doses, and must not be used for real care decisions. If someone with diabetes is drowsy, unconscious or cannot swallow, call 999. Your own diabetes team&#x27;s advice always comes first.</div>
+
+<h2>1. What the app does</h2>
+<p>Diabetes is a long-term condition in which blood glucose (sugar) is too high. Good care means regular checks, safe action when glucose goes too low or ketones build up, and treatment that fits the person. Wrong insulin advice can cause serious harm, so DiaSentinel separates <b>education</b> from <b>treatment</b> and never changes a dose.</p>
+<p>DiaSentinel is an AI agent that explains results, turns glucose and continuous glucose monitor (CGM) readings into the standard international report, keeps people safe, and gives clinicians guideline-linked discussion points. Three explainable AI models trained on open data support the clinician.</p>
+<p><b>Who it is for:</b> diabetologists, GPs, diabetes specialist and practice nurses, podiatrists, pharmacists, people with diabetes and carers, researchers and students.</p>
+<p>It was built from the challenges set out in the requirements document <i>AI Agent Apps for Medical Areas</i>: safety first, explanations for every result, separate clinician and patient views, human approval of every decision, and honest reporting of what the AI can and cannot do.</p>
+
+<h2>2. Quick start (five minutes)</h2>
+<div class="step"><div class="n">1</div><div>Open the app and watch the <b>short tour video</b> (about 90 seconds) at the top of the page.</div></div>
+<div class="step"><div class="n">2</div><div>Press <b>▶ Guided tour</b>. Example patients (Joseph (HbA1c 46), Emma (type 1, two weeks of CGM) and Hamid (foot risk)) take you through every tool with no typing needed.</div></div>
+<div class="step"><div class="n">3</div><div>Switch between the <b>Clinician view</b> and the <b>Patient view</b> at the top to see how each audience is served.</div></div>
+<div class="step"><div class="n">4</div><div>Open <b>AI analytics</b> and <b>Trust and governance</b> to see the data and checks behind the AI models.</div></div>
+<div class="step"><div class="n">5</div><div>Press <b>Give feedback</b> and complete the form (about 10 minutes).</div></div>
+
+<h2>3. Clinician view and patient view</h2>
+<p>The switch at the top changes who the app is speaking to. The <b>patient view</b> shows only the tools meant for patients, uses everyday wording, puts emergency advice first and hides model scores that could be misread. The <b>clinician view</b> shows every tool, the scores, the AI models and their explanation bars, and the treatment plan with Accept, Change and Reject buttons. Your choice is remembered in this browser only.</p>
+
+<h2>4. How the agent works</h2>
+<p>Every tool follows five steps, and each one is written into the <b>Agent trace</b> panel on the right: <b>Perceive</b> (it reads the inputs and checks for unlikely values), <b>Plan</b> (it decides which rules apply, always checking red flags first), <b>Act</b> (it works out the score or prediction), <b>Check</b> (it applies the safety rules and the confidence level) and <b>Explain</b> (it gives its reasons and the guideline source). If inputs are missing, the result is marked as uncertain rather than guessed.</p>
+
+<h2>5. The tools, one by one</h2>
+<p>Each tool is a large 3D button. Press it and the tool opens underneath.</p>
+<h3>🩸 Diabetes check</h3><p>Explains HbA1c (average glucose over 2-3 months) and glucose results using NICE and WHO bands: under 42 mmol/mol normal, 42-47 higher risk, 48 or above in the diabetes range (confirm with a repeat test unless symptomatic). High glucose with weight loss or raised ketones gives a <b>same-day alert</b> for possible type 1 diabetes. Clinicians can add the AI risk model, which learned only from women of Pima heritage: a teaching example of how narrow data limits a model.</p><p><b>Example:</b> Joseph, 52, HbA1c 46: higher-risk range, offer the NHS Diabetes Prevention Programme.</p><h3>📈 Glucose and CGM report</h3><p>Paste readings from any meter or CGM export. The report shows time in range (3.9-10.0 mmol/L), time low and high, average glucose, the glucose management indicator (an estimate of HbA1c) and variability, against the 2019 international targets. It compares each report with the last one (<b>change detection</b>) and draws a time-of-day chart. A 14-day example is built in.</p><p><b>Example:</b> Emma, 19, type 1: 58% in range with night-time lows, so reducing hypos comes first.</p><h3>🍬 Hypo and ketone safety</h3><p>Step-by-step advice for a low glucose (under 4.0: 15-20 g of fast-acting sugar, recheck in 10-15 minutes) and for raised blood ketones (1.6-2.9 contact the team; 3.0 or above emergency). Drowsiness or being unable to swallow always means 999. Warns that SGLT2 medicines can cause ketoacidosis with near-normal glucose.</p><p><b>Example:</b> Glucose 3.2 and ketones 3.4: emergency message first, then hypo steps.</p><h3>🤒 Sick day guidance</h3><p>General sick-day rules and the SADMANS list of medicines that are often paused when dehydrated, with a clear note that the person's own team decides.</p><h3>🔍 Pattern review (clinician)</h3><p>Finds repeating patterns in the readings (night-time lows, morning highs, evening highs, daytime lows) and turns them into clinic discussion points. It never suggests a dose.</p><p><b>Example:</b> Emma's data: night-time lows on 5 days and morning highs: discuss overnight treatment.</p><h3>🦶 Foot risk</h3><p>NICE NG19 risk levels (low, moderate, high, active) with review intervals. An active foot problem gives a same-day or next-working-day message.</p><p><b>Example:</b> Hamid, 64, loss of feeling and a previous ulcer: high risk, review every 1-2 months.</p><h3>🗓️ Annual checks</h3><p>The nine yearly diabetes care checks, with the date each was last done, showing what is due.</p><h3>🏥 Hospital stay AI (clinician)</h3><p>Two models learned from 69,990 first hospital stays in 130 US hospitals: the chance diabetes medicines need changing during the stay (AUROC 0.66; it is not allowed to see any medicine information) and the chance of readmission within 30 days (AUROC 0.60, a weak model that is only used to plan follow-up).</p><h3>📋 Treatment plan</h3><p>Matches results to NICE NG28 (type 2) or NG17 (type 1): for example metformin first-line, an SGLT2 inhibitor where there is heart disease, CGM and structured education in type 1, intensifying when HbA1c reaches 58. Model estimates set the intensity of hospital review and follow-up. The clinician accepts, changes or rejects each point.</p><h3>🥗 Lifestyle coach (patient view)</h3><p>Food, activity, sleep and stress advice, free NHS programmes, and a weekly goal saved on the device.</p>
+<h3>📊 AI analytics (clinician view)</h3><p>Explore the open datasets behind the models: choose a dataset and a factor, and the chart shows how often the outcome happened in each group, next to the model's performance on people it had not seen. This shows the patterns the AI learned and where it is less reliable.</p>
+<h3>🛡️ Trust and governance</h3><p>Built on the V-EGRCSbyD framework (Validation, Ethics, Governance, Risk, Compliance and Security by Design). It has five parts: <b>model cards</b> (what each model learned from, its accuracy, calibration and limits), <b>fairness by group</b> (performance for different groups, with a warning when they differ), the <b>audit log</b> of this session (download or clear), <b>consent and data controls</b> (including a button that clears everything), and the <b>15 minimum architecture items</b> from the requirements document, marked honestly as met, partly met or planned. A link lets you report a safety concern.</p>
+<h3>💷 ROI calculator</h3><p>Works out set-up and running costs, savings, payback and three-year return on investment, with every figure editable.</p>
+
+<h2>6. Reading the results</h2>
+<p>Results use traffic-light colours: <span class="pill green">green</span> means routine, <span class="pill amber">amber</span> means action is suggested, and <span class="pill red">red</span> means urgent attention; a red banner means emergency help now. In explanation bars, orange bars push the estimate up and green bars pull it down, compared with an average person in the study. Every AI estimate shows its <b>confidence</b> (lower when inputs are missing) and how many of the <b>10 most similar people</b> in the open data had the outcome.</p>
+
+<h2>7. Where the AI predictions come from</h2>
+<p>Every model is an explainable logistic regression (one weight per input) trained on openly available research data by <code>model/train_model.py</code>, and checked with 5-fold cross-validation so every score is measured on people the model had not seen. AUROC measures how well a model ranks people: 0.5 is a coin toss and 1.0 is perfect.</p>
+<ul><li><b>Risk of developing type 2 diabetes</b>: Pima Indians diabetes data (Smith et al., 1988), NIDDK via the UCI Machine Learning Repository; 768 people; tested on people it had not seen, AUROC 0.84 (a black-box model: 0.82). Women of Pima heritage only, aged 21 or over. Not validated for men, children, or other populations: a teaching example of how narrow data limits a model.</li><li><b>Chance diabetes medicines need changing in hospital</b>: Diabetes 130-US hospitals 1999-2008 (Strack et al., 2014), UCI Machine Learning Repository; 69,990 people; tested on people it had not seen, AUROC 0.66 (a black-box model: 0.67). No diabetes-medicine information is used as an input. When it was (a test run), the score jumped to 0.86 only because it gave the answer away.</li><li><b>Chance of readmission within 30 days</b>: Diabetes 130-US hospitals 1999-2008 (Strack et al., 2014), UCI Machine Learning Repository; 69,990 people; tested on people it had not seen, AUROC 0.60 (a black-box model: 0.61). A weak model (published studies on this data report similar results). Shown to guide how closely to follow someone up, never to refuse care.</li></ul>
+<p>These are research and teaching models from small or specific populations. They must be re-trained and validated on local NHS data, with clinical safety sign-off, before any real use.</p>
+
+<h2>8. Safety and limits</h2>
+<ul><li>The app never suggests insulin or medicine doses.</li><li>Severe hypos and ketones of 3.0 or above always produce an emergency message.</li><li>An active foot problem always produces a same-day or next-working-day message.</li><li>The diabetes risk model is limited to one population and one sex; the readmission model is weak, and the app says so.</li>
+<li>The app supports decisions; it never makes them. Treatment plan points need a clinician's Accept, Change or Reject, and every report has a signature line.</li></ul>
+
+<h2>9. Privacy</h2>
+<p>Everything runs inside your web browser. The app has no database and sends no data to any server. Nothing is kept after you close the page, except your choice of view and any diary you choose to save on this device; the Trust and governance tool has a button that clears everything. Anonymous visit and button-click counts are collected with GoatCounter (no cookies, no personal data). Do not enter real patient names or NHS numbers during evaluation.</p>
+
+<h2>10. Videos</h2>
+<p>The app's own tour video (about 90 seconds) and the shared video <i>AI in healthcare: why AI agents? Benefits and safety, with Trust-Sentinel</i> are stored inside the app, so they play even on networks that block YouTube. Links to the other apps in the family and their tour videos are in the section <i>More AI agent apps and videos</i> on the home page.</p>
+
+<h2>11. Exporting a report</h2>
+<p>Press <b>Export report</b> to download an HTML summary of everything you ran, including the clinician's decisions on plan points. Open it in a browser and use <i>Print → Save as PDF</i> if you need a PDF.</p>
+
+<h2>12. Running and hosting the app</h2>
+<p><b>On your own computer:</b> download the repository and open <code>index.html</code> in Chrome, Edge, Firefox or Safari. No installation is needed.</p>
+<p><b>Source code:</b> <a href="https://github.com/Muthuuk/DiaSentinel">github.com/Muthuuk/DiaSentinel</a>. Please cite the Zenodo DOI shown in the app's footer.</p>
+<p><b>On Render.com:</b> create a new <i>Blueprint</i> and point it at the repository. The included <code>render.yaml</code> sets up a free static site with security headers.</p>
+<p><b>Model training (Google Colab):</b> <a href="https://colab.research.google.com/github/Muthuuk/DiaSentinel/blob/main/notebooks/DiaSentinel_Colab.ipynb" target="_blank" rel="noopener">open the notebook in Google Colab</a> (free, runs in your browser). It re-trains every model and draws the charts. On your own computer, run <code>python model/train_model.py</code>.</p>
+<p><b>New versions:</b> change the version number in <code>CITATION.cff</code> and push. A GitHub release is then created automatically, and Zenodo issues a new DOI version.</p>
+
+<h2>13. Giving feedback</h2>
+<p>Press <b>Give feedback</b>. The shared Microsoft Form opens in a new tab with DiaSentinel already selected. If it does not open, the built-in feedback page asks the same questions, including the System Usability Scale and the Toothbrush Test.</p>
+<p class="hint">Version 1.0.0 · Licence: MIT · Contact: muthu.ramachandran@forti5.tech</p>
+</div>
+<!-- Anonymous usage counting with GoatCounter (goatcounter.com): page visits and button clicks for this app,
+     with no cookies and no personal data. Visits are counted as "diasentinel/home" and clicks as "diasentinel/click/<button label>". -->
+<script>
+  window.goatcounter = { path: function (p) { return "diasentinel" + (p === "/" || p === "/index.html" ? "/home" : p); } };
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button, a");
+    if (!b || !window.goatcounter || !window.goatcounter.count) return;
+    var t = (b.innerText || b.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().slice(0, 60);
+    if (t) window.goatcounter.count({ path: "diasentinel/click/" + t, title: t, event: true });
+  });
+</script>
+<script data-goatcounter="https://muthu-ai-apps.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>

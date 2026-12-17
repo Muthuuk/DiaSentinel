@@ -1,0 +1,267 @@
+[
+  {
+    "id": "role",
+    "type": "choice",
+    "text": "What is your role?",
+    "options": [
+      "Doctor (GP)",
+      "Diabetologist or endocrinologist",
+      "Doctor (other hospital specialist)",
+      "Diabetes specialist nurse",
+      "Practice nurse",
+      "Podiatrist",
+      "Pharmacist",
+      "Dietitian",
+      "Researcher or academic",
+      "Student",
+      "Person with diabetes or carer",
+      "IT, digital or data professional",
+      "Other"
+    ],
+    "required": true
+  },
+  {
+    "id": "org",
+    "type": "choice",
+    "text": "Where do you work?",
+    "options": [
+      "NHS primary care",
+      "NHS hospital or community trust",
+      "Private healthcare",
+      "University or research institute",
+      "Charity or voluntary sector",
+      "Industry or technology company",
+      "Not working in healthcare",
+      "Other"
+    ],
+    "required": true
+  },
+  {
+    "id": "tools",
+    "type": "multi",
+    "text": "Which tools did you try?",
+    "options": [
+      "Diabetes check",
+      "Glucose and CGM report",
+      "Hypo and ketone safety",
+      "Sick day guidance",
+      "Pattern review",
+      "Foot risk",
+      "Annual checks",
+      "Hospital stay AI",
+      "Treatment plan",
+      "Lifestyle coach",
+      "AI analytics",
+      "Trust and governance",
+      "ROI calculator"
+    ],
+    "required": true
+  },
+  {
+    "id": "view",
+    "type": "multi",
+    "text": "Which view did you use?",
+    "options": [
+      "Clinician view",
+      "Patient view"
+    ],
+    "required": true
+  },
+  {
+    "id": "tour",
+    "type": "choice",
+    "text": "Did you watch the tour video or use the Guided tour?",
+    "options": [
+      "Video",
+      "Guided tour",
+      "Both",
+      "Neither"
+    ],
+    "required": true
+  },
+  {
+    "id": "ease",
+    "type": "rating",
+    "text": "How easy was the app to use? (1 = very hard, 5 = very easy)",
+    "required": true
+  },
+  {
+    "id": "useful",
+    "type": "rating",
+    "text": "How useful would the app be in your work or care? (1 = not useful, 5 = very useful)",
+    "required": true
+  },
+  {
+    "id": "trust",
+    "type": "rating",
+    "text": "How much did the explanations (reasons, bars, similar cases, trace) help you trust the results? (1 = not at all, 5 = a lot)",
+    "required": true
+  },
+  {
+    "id": "accuracy",
+    "type": "rating",
+    "text": "How well did the suggested actions (hypo steps, foot risk, treatment plan points) match what you would do? (1 = not at all, 5 = completely)",
+    "required": true
+  },
+  {
+    "id": "referral",
+    "type": "rating",
+    "text": "Would the CGM report and pattern review help you prepare for a diabetes review? (1 = not at all, 5 = a great deal)",
+    "required": true
+  },
+  {
+    "id": "governance",
+    "type": "rating",
+    "text": "How helpful were the Trust and governance tools (model cards, fairness, audit log)? (1 = not at all, 5 = very)",
+    "required": true
+  },
+  {
+    "id": "monitoring",
+    "type": "choice",
+    "text": "Would you use the CGM report (or give it to patients)?",
+    "options": [
+      "Yes",
+      "Maybe, with changes",
+      "No"
+    ],
+    "required": true
+  },
+  {
+    "id": "unsafe",
+    "type": "choice",
+    "text": "Did any result look unsafe or wrong?",
+    "options": [
+      "No",
+      "Yes (please describe below)",
+      "Not sure"
+    ],
+    "required": true
+  },
+  {
+    "id": "unsafe_detail",
+    "type": "text",
+    "text": "If yes or not sure, what did you see?"
+  },
+  {
+    "id": "minutes",
+    "type": "number",
+    "text": "Roughly how many minutes per diabetes review could DiaSentinel save?"
+  },
+  {
+    "id": "tb1",
+    "type": "likert",
+    "text": "Toothbrush Test 1. Clinical usefulness: it solves a real clinical need in diabetes care.",
+    "required": true
+  },
+  {
+    "id": "tb2",
+    "type": "likert",
+    "text": "Toothbrush Test 2. Ease of use: I could use it without training and it fits my workflow.",
+    "required": true
+  },
+  {
+    "id": "tb3",
+    "type": "likert",
+    "text": "Toothbrush Test 3. Safety and reliability: it flags uncertainty and leaves the decision to the clinician.",
+    "required": true
+  },
+  {
+    "id": "tb4",
+    "type": "likert",
+    "text": "Toothbrush Test 4. Measurable benefit: it would reduce errors, waiting times or admin work.",
+    "required": true
+  },
+  {
+    "id": "tb5",
+    "type": "likert",
+    "text": "Toothbrush Test 5. Accessibility and sustainability: it is affordable, scalable and could work with NHS systems.",
+    "required": true
+  },
+  {
+    "id": "tb6",
+    "type": "likert",
+    "text": "Toothbrush Test 6. Toothbrush Test: I would willingly use this tool every day because it makes practice safer, easier, faster or better.",
+    "required": true
+  },
+  {
+    "id": "sus1",
+    "type": "likert",
+    "text": "SUS 1. I think that I would like to use this system frequently.",
+    "required": true
+  },
+  {
+    "id": "sus2",
+    "type": "likert",
+    "text": "SUS 2. I found the system unnecessarily complex.",
+    "required": true
+  },
+  {
+    "id": "sus3",
+    "type": "likert",
+    "text": "SUS 3. I thought the system was easy to use.",
+    "required": true
+  },
+  {
+    "id": "sus4",
+    "type": "likert",
+    "text": "SUS 4. I think that I would need the support of a technical person to be able to use this system.",
+    "required": true
+  },
+  {
+    "id": "sus5",
+    "type": "likert",
+    "text": "SUS 5. I found the various functions in this system were well integrated.",
+    "required": true
+  },
+  {
+    "id": "sus6",
+    "type": "likert",
+    "text": "SUS 6. I thought there was too much inconsistency in this system.",
+    "required": true
+  },
+  {
+    "id": "sus7",
+    "type": "likert",
+    "text": "SUS 7. I would imagine that most people would learn to use this system very quickly.",
+    "required": true
+  },
+  {
+    "id": "sus8",
+    "type": "likert",
+    "text": "SUS 8. I found the system very cumbersome to use.",
+    "required": true
+  },
+  {
+    "id": "sus9",
+    "type": "likert",
+    "text": "SUS 9. I felt very confident using the system.",
+    "required": true
+  },
+  {
+    "id": "sus10",
+    "type": "likert",
+    "text": "SUS 10. I needed to learn a lot of things before I could get going with this system.",
+    "required": true
+  },
+  {
+    "id": "nps",
+    "type": "nps",
+    "text": "How likely are you to recommend this app to a colleague? (0 = not at all likely, 10 = extremely likely)",
+    "required": true
+  },
+  {
+    "id": "improve",
+    "type": "text",
+    "text": "What one change would make the app more useful?"
+  },
+  {
+    "id": "other",
+    "type": "text",
+    "text": "Any other comments?"
+  },
+  {
+    "id": "contact",
+    "type": "text",
+    "text": "If you are happy to be contacted about the study, leave your email (optional)."
+  }
+]
