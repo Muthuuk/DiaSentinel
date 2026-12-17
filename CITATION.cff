@@ -3,6 +3,7 @@ message: "If you use this software, please cite it using these metadata."
 title: "DiaSentinel: AI agent for diabetes: risk, CGM reports, hypo and ketone safety, foot risk and NICE pathways"
 version: "1.0.1"
 date-released: 2026-12-17
+doi: "10.5281/zenodo.25361328"
 license: MIT
 repository-code: "https://github.com/Muthuuk/DiaSentinel"
 url: "https://diasentinel.onrender.com"

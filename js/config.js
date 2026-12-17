@@ -4,7 +4,7 @@ window.APP_CONFIG = {
   version: "1.0.1",
   brand: "#154360",
   // Zenodo DOI: paste it here (for example "10.5281/zenodo.12345678") after the first release, and in CITATION.cff.
-  doi: "",
+  doi: "10.5281/zenodo.25361328",
   // Optional YouTube copy of this app's tour video, shown under the built-in video when filled in.
   tourYouTube: "",
   // Shared Microsoft Form used to evaluate all the ABH 2027 AI agent apps; this app is pre-selected.
