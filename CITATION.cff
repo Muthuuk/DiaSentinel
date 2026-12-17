@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it using these metadata."
 title: "DiaSentinel: AI agent for diabetes: risk, CGM reports, hypo and ketone safety, foot risk and NICE pathways"
-version: "1.0.0"
+version: "1.0.1"
 date-released: 2026-12-17
 license: MIT
 repository-code: "https://github.com/Muthuuk/DiaSentinel"

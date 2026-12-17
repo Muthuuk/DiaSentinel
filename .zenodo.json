@@ -2,7 +2,7 @@
   "title": "DiaSentinel: AI agent for diabetes: risk, CGM reports, hypo and ketone safety, foot risk and NICE pathways (ABH 2027 research prototype)",
   "description": "DiaSentinel is an AI agent for diabetes care. It explains HbA1c and glucose results using NICE bands, turns glucose or CGM readings into the international consensus report with change detection, gives hypo and ketone safety steps, shows sick-day rules, assesses diabetic foot risk (NICE NG19), tracks the yearly care checks, and matches results to NICE NG28/NG17 pathways as discussion points. Explainable models trained on open data predict diabetes risk (Pima) and, from 69,990 hospital stays (Diabetes 130-US hospitals), the chance of a medicine change and of readmission. It never suggests doses. Research prototype; not a medical device.",
   "upload_type": "software",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "license": "MIT",
   "creators": [
     {
