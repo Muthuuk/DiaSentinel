@@ -254,7 +254,7 @@ ${decisions ? `<hr><h2>Clinician decisions on suggested plan items</h2><ul>${dec
       opts = opts || {};
       const m = this.model(key), r = this.logistic(key, x);
       const p = r.probability, colour = opts.colour ? opts.colour(p) : (p >= 0.6 ? "red" : p >= 0.3 ? "amber" : "green");
-      const box = this.result(container, colour, `<b>${esc(opts.title || m.title)}:</b> about <b>${pct(p)}</b>
+      const box = this.result(container, colour, `<b>${esc(opts.title || m.title)}:</b> ${pct(p).startsWith("over") || pct(p).startsWith("under") ? "" : "about "}<b>${pct(p)}</b>
         <span class="pill">${r.confidence} confidence</span>
         <p class="hint">Research estimate from ${esc(m.source)} (${m.n.toLocaleString("en-GB")} people; tested on people it had not seen: AUROC ${m.auroc.toFixed(2)}, where 0.5 is a coin toss and 1.0 is perfect).
         ${r.missing.length ? "Missing inputs filled with the study's typical value: " + esc(r.missing.join(", ")) + "." : "All inputs given."}</p>`);
